@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080713" />
+    <meta
+      name="description"
+      content="AstroVerse — Bảo tàng vũ trụ trực tuyến và mô phỏng Hệ Mặt Trời 3D."
+    />
+    <title>AstroVerse · Vũ trụ</title>
+    <link rel="stylesheet" href="/style.css?v=refined-v4" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/three/build/three.module.js",
+          "three/addons/": "/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/" aria-label="AstroVerse về trang chủ"
+        ><span class="logo" data-icon="orbit"></span
+        ><span
+          >Astro<span class="verse">Verse</span
+          ><small>BẢO TÀNG VŨ TRỤ</small></span
+        ></a
+      >
+      <nav id="nav"></nav>
+      <div class="right">
+        <button id="search" class="search" aria-label="Tìm kiếm">
+          <i data-icon="search"></i><span>Tìm kiếm...</span><kbd>/</kbd></button
+        ><button id="sound" class="square" aria-label="Bật âm thanh">
+          <i data-icon="mute"></i></button
+        ><button id="account" class="square profile" aria-label="Tài khoản">
+          <i data-icon="user"></i>
+        </button>
+      </div>
+    </header>
+    <button
+      id="rail"
+      class="rail"
+      aria-label="Mở mục lục"
+      aria-expanded="false"
+    >
+      <i data-icon="triangle"></i>
+    </button>
+    <aside id="drawer" hidden></aside>
+    <main id="view"></main>
+    <button id="ai" class="ai-button" aria-expanded="false">
+      <i data-icon="spark"></i><b>AstroAI</b><span></span>
+    </button>
+    <section id="chat" class="chat" hidden aria-label="Trợ lý AstroAI">
+      <header>
+        <span class="chat-icon" data-icon="spark"></span>
+        <div><b>AstroAI</b><small>Trợ lý thiên văn</small></div>
+        <button
+          id="hide-chat"
+          class="square"
+          aria-label="Thu gọn"
+          data-icon="close"
+        ></button>
+      </header>
+      <div id="chat-log" aria-live="polite">
+        <p>Chào bạn! Bạn muốn khám phá điều gì về vũ trụ?</p>
+        <div class="suggestions">
+          <button>Hố đen là gì?</button
+          ><button>Trái Đất hình thành thế nào?</button
+          ><button>So sánh Sao Hỏa và Trái Đất</button>
+        </div>
+      </div>
+      <form id="chat-form">
+        <input
+          aria-label="Câu hỏi"
+          placeholder="Hỏi AstroAI..."
+          required
+          maxlength="500"
+        /><button aria-label="Gửi câu hỏi" data-icon="send"></button>
+      </form>
+    </section>
+    <dialog id="modal"></dialog>
+  </body>
+</html>
